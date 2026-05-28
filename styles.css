@@ -389,22 +389,16 @@ body { padding-top: 68px; }
   .cta--desktop { display: none; }
 }
 
-/* Nav overlay — dim background when mobile menu is open */
 .nav-overlay {
+  display: none;
   position: fixed;
   inset: 0;
   z-index: 94;
-  background: rgba(0,0,0,0.35);
-  backdrop-filter: blur(2px);
-  -webkit-backdrop-filter: blur(2px);
-  opacity: 0;
   pointer-events: none;
-  transition: opacity var(--t-mid);
 }
 
 .nav-overlay.is-open {
-  opacity: 1;
-  pointer-events: auto;
+  display: block;
 }
 
 @media (min-width: 901px) {
