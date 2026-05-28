@@ -41,13 +41,6 @@
  Used as-is / edited manually / rejected: Использовано как есть.
  What I learned: `backdrop-filter: blur()` с полупрозрачным фоном решает проблему читаемости текста на фоновых изображениях лучше, чем сплошной цветной оверлей.
 
-## Request 6
- Goal: Реорганизация файловой структуры и финальный отчёт
- Prompt summary: Перенести privacy.html и cookies.html в папку `legal/`, обновить все ссылки и пути.
- Result: Создана папка `legal/`, обновлены пути в index.html (теперь `legal/privacy.html`, `legal/cookies.html`) и в самих файлах политик (`../styles.css`, `../index.html`).
- Used as-is / edited manually / rejected: Использовано как есть.
- What I learned: Структура проекта должна быть продумана заранее — перемещение файлов в середине разработки требует обновления множества ссылок.
-
 ## Использованная модель
  Провайдер: OpenCode Zen / Anthropic
  Модель: Big Pickle / Claude Sonnet 4.6
