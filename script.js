@@ -2,6 +2,28 @@
   var menuToggle = document.querySelector('.menu-toggle');
   var nav = document.querySelector('.site-nav');
   var overlay = document.querySelector('.nav-overlay');
+
+  function scrollToHash(href){
+    var target = document.querySelector(href);
+    if(!target) return;
+    var headerEl = document.querySelector('.site-header');
+    var headerH = headerEl ? headerEl.offsetHeight : 0;
+    var top = target.getBoundingClientRect().top + window.scrollY - headerH - 10;
+    window.scrollTo({ top: top, behavior: 'smooth' });
+  }
+
+  function closeMobileMenu(){
+    if(!nav || !nav.classList.contains('is-open')) return;
+    nav.classList.remove('is-open');
+    if(menuToggle){
+      menuToggle.classList.remove('is-active');
+      menuToggle.setAttribute('aria-expanded', 'false');
+      menuToggle.setAttribute('aria-label', 'Открыть меню');
+    }
+    if(overlay) overlay.classList.remove('is-open');
+    document.body.style.overflow = '';
+  }
+
   if(menuToggle && nav){
     menuToggle.addEventListener('click', function(){
       var isOpen = nav.classList.toggle('is-open');
@@ -11,27 +33,40 @@
       if(overlay) overlay.classList.toggle('is-open', isOpen);
       document.body.style.overflow = isOpen ? 'hidden' : '';
     });
-    if(overlay){
-      overlay.addEventListener('click', function(){
-        nav.classList.remove('is-open');
-        menuToggle && menuToggle.classList.remove('is-active');
-        menuToggle && menuToggle.setAttribute('aria-expanded', 'false');
-        overlay.classList.remove('is-open');
-        document.body.style.overflow = '';
-      });
-    }
+
+    // close menu when clicking anywhere outside the nav and the toggle
+    document.addEventListener('click', function(e){
+      if(!nav.classList.contains('is-open')) return;
+      if(nav.contains(e.target)) return;
+      if(menuToggle && menuToggle.contains(e.target)) return;
+      closeMobileMenu();
+    });
+
     nav.querySelectorAll('a').forEach(function(link){
-      link.addEventListener('click', function(){
-        if(window.innerWidth <= 900 && nav.classList.contains('is-open')){
-          nav.classList.remove('is-open');
-          menuToggle.classList.remove('is-active');
-          menuToggle.setAttribute('aria-expanded', 'false');
-          if(overlay) overlay.classList.remove('is-open');
-          document.body.style.overflow = '';
+      link.addEventListener('click', function(e){
+        var href = link.getAttribute('href') || '';
+        if(href.charAt(0) === '#'){
+          e.preventDefault();
+          closeMobileMenu();
+          scrollToHash(href);
+        } else {
+          closeMobileMenu();
         }
       });
     });
   }
+
+  /* Smooth scroll for all hash links outside nav (CTA, footer, etc.) */
+  document.addEventListener('click', function(e){
+    if(e.defaultPrevented) return;
+    var link = e.target.closest('a[href^="#"]');
+    if(!link) return;
+    var href = link.getAttribute('href');
+    if(href === '#') return;
+    e.preventDefault();
+    scrollToHash(href);
+  });
+
 document.addEventListener('DOMContentLoaded', function(){
   var form = document.getElementById('request-form');
   var submitBtn = document.getElementById('submit-btn');
@@ -159,10 +194,11 @@ document.addEventListener('DOMContentLoaded', function(){
   }).filter(Boolean);
 
   function onScroll(){
-    var fromTop = window.scrollY + (header ? header.offsetHeight + 20 : 100);
-    // sticky class
+    var hh = header ? header.offsetHeight : 0;
+    var fromTop = window.scrollY + hh + 20;
+    // toggle visual sticky state after the page is scrolled a bit
     if(header){
-      if(window.scrollY > 20) header.classList.add('is-sticky'); else header.classList.remove('is-sticky');
+      if(window.scrollY > 10) header.classList.add('is-sticky'); else header.classList.remove('is-sticky');
     }
     // highlight active link
     var current = sections.find(function(section){
