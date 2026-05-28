@@ -1,0 +1,14 @@
+# Client specification and task files (not part of the final deliverable)
+TASK.md
+01-landing-client-content.md
+01-landing-client-text-filling.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*.swo
